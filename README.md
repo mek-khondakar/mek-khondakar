@@ -1,10 +1,10 @@
-# Hi, I'm MD. Emran Khondakar 👋
+# Hi, I'm MD. Emran Khondakar (mek.emran) 👋
 
 **CSE student at Uttara University · Aspiring Web Developer**
 
 I enjoy turning everyday problems into practical, responsive web applications. My projects range from personal finance and small-business bookkeeping tools to front-end coursework and foundational coding exercises.
 
-[**Portfolio**](https://mek-khondakar.github.io/Emran-portfolio/) · [**LinkedIn**](https://www.linkedin.com/in/mek-emran) · [**Repositories**](https://github.com/mek-khondakar?tab=repositories)
+[**mek.emran — Portfolio**](https://mek-khondakar.github.io/Emran-portfolio/) · [**LinkedIn**](https://www.linkedin.com/in/mek-emran) · [**Repositories**](https://github.com/mek-khondakar?tab=repositories)
 
 ## What I'm learning and building
 
@@ -36,4 +36,4 @@ The finance apps are public interactive demos with empty browser-local records. 
 
 I'm open to entry-level IT opportunities, internships, collaborations and web development projects.
 
-[Visit my portfolio](https://mek-khondakar.github.io/Emran-portfolio/) · [Connect on LinkedIn](https://www.linkedin.com/in/mek-emran)
+[Visit my mek.emran portfolio](https://mek-khondakar.github.io/Emran-portfolio/) · [Connect on LinkedIn](https://www.linkedin.com/in/mek-emran)
