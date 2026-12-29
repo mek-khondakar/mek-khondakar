@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" font-family="Segoe UI,Arial,sans-serif" fill="#f6faff">
+<defs><linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#080f21"/><stop offset=".68" stop-color="#112945"/><stop offset="1" stop-color="#252451"/></linearGradient><linearGradient id="ink" x2=".8" y2="1"><stop stop-color="#62ffe4"/><stop offset="1" stop-color="#ba8aff"/></linearGradient></defs>
+<style>@keyframes orbit{to{transform:rotate(360deg)}}@keyframes trace{to{stroke-dashoffset:-1000}}@keyframes swap{0%,28%{opacity:1}33%,95%{opacity:0}100%{opacity:1}}@media(prefers-reduced-motion:no-preference){.spin{animation:orbit 32s linear infinite}.edge{animation:trace 12s linear infinite}.role{animation:swap 12s infinite}}</style>
+<rect x="2" y="2" width="956" height="166" rx="26" fill="url(#bg)" stroke="#334a68" stroke-width="2"/>
+<rect class="edge" x="2" y="2" width="956" height="166" rx="26" fill="none" stroke="url(#ink)" stroke-width="3" pathLength="1000" stroke-dasharray="85 415"/>
+<text x="44" y="55" font-size="23" fill="#72efdb" letter-spacing="3">MEK   /   LINKEDIN</text><text x="42" y="118" font-size="46" fill="white" font-weight="700">Let’s build something useful.</text><circle cx="858" cy="84" r="48" fill="url(#ink)"/><path d="M839 103l38-38m-34 0h34v34" fill="none" stroke="#101e36" stroke-width="6"/></svg>
