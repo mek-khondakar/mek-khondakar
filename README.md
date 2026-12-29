@@ -19,8 +19,8 @@ I build tools for tasks I know from student life, from calculating a semester GP
 ## Skills & Tools
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/skills-mobile.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/skills.svg?v=logos" alt="HTML5, CSS3, JavaScript, C, Chrome, Supabase, Git and GitHub">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/skills-mobile.svg?v=extension">
+  <img width="100%" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/skills.svg?v=extension" alt="HTML5, CSS3, JavaScript, C, Chrome Extensions, Supabase, Git and GitHub">
 </picture>
 
 | Skills & tools | How I use them |
