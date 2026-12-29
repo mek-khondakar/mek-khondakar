@@ -124,26 +124,20 @@ save('calendar',225,grid+animation+'</g>')
 }
 
  
-// Only update the dates column in the featured project table.
+// Only update dates beneath each project name in the featured project table.
 const readme=readFileSync('README.md','utf8')
 const dateBD=iso=>new Intl.DateTimeFormat('en-GB',{
  timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric'
 }).format(new Date(iso))
 const updated=readme.replace(/## Featured projects\n[\s\S]*?(?=\n## )/,section=>{
  const lines=section.split('\n')
- const header=lines.indexOf('| # | Logo | Project | Features | Live |')
- if(header>=0){
-  lines[header]='| # | Logo | Project | Features | Start date | Last update | Live |'
-  lines[header+1]='| :-: | :-: | :--- | :--- | :--- | :--- | :-: |'
- }else if(!lines.includes('| # | Logo | Project | Features | Start date | Last update | Live |'))return section
  return lines.map(line=>{
-  if(!/^\| \d+ \|/.test(line))return line
-  const cells=line.split(' | ')
-  if(cells.length!==(header>=0?5:7))return line
-  const name=cells[2].match(/github\.com\/mek-khondakar\/([\w.-]+) "Code"/)?.[1]
+  if(!line.includes('<sub>Start date · '))return line
+  const name=line.match(/github\.com\/mek-khondakar\/([\w.-]+) "Code"/)?.[1]
   const repo=r.nodes.find(n=>n.name.toLowerCase()===name?.toLowerCase())
   if(!repo?.defaultBranchRef?.target?.committedDate)throw Error('Missing project dates for '+name)
-  return [...cells.slice(0,4),dateBD(repo.createdAt),dateBD(repo.defaultBranchRef.target.committedDate),cells.at(-1)].join(' | ')
+  return line.replace(/Start date · [^<]+/, 'Start date · '+dateBD(repo.createdAt))
+             .replace(/Last update · [^<]+/, 'Last update · '+dateBD(repo.defaultBranchRef.target.committedDate))
  }).join('\n')
 })
 if(updated!==readme)writeFileSync('README.md',updated)
