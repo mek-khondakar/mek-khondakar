@@ -1,9 +1,9 @@
-import {writeFileSync} from 'node:fs'
+import {writeFileSync,readFileSync} from 'node:fs'
 const response=await fetch('https://api.github.com/graphql',{
  method:'POST',headers:{Authorization:'Bearer '+process.env.TOKEN,'Content-Type':'application/json'},
  body:JSON.stringify({query:`{account:user(login:"mek-khondakar"){repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount}} user(login:"mek-khondakar"){
  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
- repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount nodes{stargazerCount languages(first:100){edges{size node{name}}}}}
+ repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount nodes{name createdAt defaultBranchRef{target{... on Commit{committedDate}}} stargazerCount languages(first:100){edges{size node{name}}}}}
  }}`})
 })
 const result=await response.json()
@@ -122,3 +122,28 @@ for(let i=4;i>=0;i--){
 save('calendar',225,grid+animation+'</g>')
 
 }
+
+ 
+// Only update the dates column in the featured project table.
+const readme=readFileSync('README.md','utf8')
+const dateBD=iso=>new Intl.DateTimeFormat('en-GB',{
+ timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric'
+}).format(new Date(iso))
+const updated=readme.replace(/## Featured projects\n[\s\S]*?(?=\n## )/,section=>{
+ const lines=section.split('\n')
+ const header=lines.indexOf('| # | Logo | Project | Features | Live |')
+ if(header>=0){
+  lines[header]='| # | Logo | Project | Features | Start date | Last update | Live |'
+  lines[header+1]='| :-: | :-: | :--- | :--- | :--- | :--- | :-: |'
+ }else if(!lines.includes('| # | Logo | Project | Features | Start date | Last update | Live |'))return section
+ return lines.map(line=>{
+  if(!/^\| \d+ \|/.test(line))return line
+  const cells=line.split(' | ')
+  if(cells.length!==(header>=0?5:7))return line
+  const name=cells[2].match(/github\.com\/mek-khondakar\/([\w.-]+) "Code"/)?.[1]
+  const repo=r.nodes.find(n=>n.name.toLowerCase()===name?.toLowerCase())
+  if(!repo?.defaultBranchRef?.target?.committedDate)throw Error('Missing project dates for '+name)
+  return [...cells.slice(0,4),dateBD(repo.createdAt),dateBD(repo.defaultBranchRef.target.committedDate),cells.at(-1)].join(' | ')
+ }).join('\n')
+})
+if(updated!==readme)writeFileSync('README.md',updated)
