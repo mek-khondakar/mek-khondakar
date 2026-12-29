@@ -3,6 +3,7 @@
 <p align="center">
 <a href="https://mek-khondakar.github.io/Emran-portfolio/"><img alt="Website" src="profile/links/website.svg"></a>
 <a href="mailto:mek.emran20@gmail.com"><img alt="Email" src="profile/links/email.svg"></a>
+<a href="https://wa.me/8801845344295"><img alt="WhatsApp" src="profile/links/whatsapp.svg"></a>
 <a href="https://m.me/mek.khondakar"><img alt="Messenger" src="profile/links/messenger.svg"></a>
 <a href="https://github.com/mek-khondakar"><img alt="GitHub" src="profile/links/github.svg"></a>
 <a href="https://www.linkedin.com/in/mek-emran"><img alt="LinkedIn" src="profile/links/linkedin.svg"></a>
