@@ -47,11 +47,14 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 ## GitHub activity
 
-![Public repositories, stars, weekly contributions and languages by code size](profile/activity.svg)
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity-mobile.svg">
+  <img width="100%" alt="Public repos, stars, contributions, best streak, languages and weekly activity" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity.svg?v=dashboard">
+</picture>
 
 [![Animated calendar of my GitHub contributions](https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/calendar.svg?v=mint-hunt)](https://github.com/mek-khondakar#js-contribution-activity-description)
 
-[Daily GitHub snapshot](https://github.com/mek-khondakar/mek-khondakar/actions/workflows/mek-profile.yml) · Language shares are based on bytes in public, non-fork repositories.
+[Daily GitHub snapshot](https://github.com/mek-khondakar/mek-khondakar/actions/workflows/mek-profile.yml) · Best streak counts consecutive contribution days in the displayed year. Stars and language shares cover public, non-fork repositories.
 
 ![Profile views](https://komarev.com/ghpvc/?username=mek-khondakar&color=15676b&style=flat-square&label=Profile+views) <sub>Estimated badge loads, including repeat visits.</sub>
 
