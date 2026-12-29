@@ -3,7 +3,7 @@ const response=await fetch('https://api.github.com/graphql',{
  method:'POST',headers:{Authorization:'Bearer '+process.env.TOKEN,'Content-Type':'application/json'},
  body:JSON.stringify({query:`{account:user(login:"mek-khondakar"){repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount}} user(login:"mek-khondakar"){
  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
- repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount nodes{name createdAt defaultBranchRef{target{... on Commit{committedDate}}} stargazerCount languages(first:100){edges{size node{name}}}}}
+ repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount nodes{name createdAt defaultBranchRef{target{... on Commit{committedDate}}} forkCount stargazerCount languages(first:100){edges{size node{name}}}}}
  }}`})
 })
 const result=await response.json()
@@ -36,18 +36,26 @@ const cards=[
  ['Contributions',c.totalContributions,'M1 12h5l3-9 5 18 3-9h6'],
  ['Best streak',best+(best===1?' day':' days'),'M14 2 4 14h7l-1 8 10-13h-7Z']
 ]
+const weekdays=Array(7).fill(0)
+for(const d of days)weekdays[d.weekday]+=d.contributionCount
+const peak=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][weekdays.indexOf(Math.max(...weekdays))]
+cards.push(
+ ['Current streak',run+(run===1?' day':' days'),'M19 5a10 10 0 1 1-8-3 M19 1v5h-5 M8 12l3 3 9-10'],
+ ['Forks',r.nodes.reduce((n,a)=>n+a.forkCount,0),'M6 7a2.5 2.5 0 1 0-.1 0M18 7a2.5 2.5 0 1 0-.1 0M6 7v3q0 2 6 2t6-2V7M12 12v5m0 0a2.5 2.5 0 1 0 .1 0'],
+ ['Active days',days.filter(d=>d.contributionCount).length,'M3 5h18v16H3zM3 10h18M8 2v5m8-5v5M8 15l3 3 5-5'],
+ ['Top weekday',c.totalContributions?peak:'—','M3 21V11h4v10zM10 21V3h4v18zM17 21V8h4v13z'])
 const stamp=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date()).replace(',',' · ').toUpperCase()
 for(const mobile of [false,true]){
  const W=mobile?450:900, cols=mobile?1:2, L=mobile?20:28
- const chartY=(mobile?252:146)+Math.ceil(langs.length/cols)*53+35,H=chartY+155
+ const chartY=(mobile?444:242)+Math.ceil(langs.length/cols)*53+35,H=chartY+155
  const txt=(x,y,t,size=16,color='#d6e2f6',weight=400,anchor='start')=>
   `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}">${String(t).replaceAll('&','&amp;').replaceAll('<','&lt;')}</text>`
  let svg=`<defs><linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#142745"/><stop offset="1" stop-color="#090f1f"/></linearGradient><linearGradient id="bar" x2="0" y2="1"><stop stop-color="#61efd8"/><stop offset="1" stop-color="#589aff"/></linearGradient></defs><rect width="${W}" height="${H}" rx="24" fill="url(#bg)"/>`
  cards.forEach(([title,value,path],i)=>{
-  const k=mobile?2:4,w=(W-32)/k-10,x=21+i%k*(w+10),y=20+Math.floor(i/k)*96,f=colors[i]
-  svg+=`<g transform="translate(${x} ${y})"><rect width="${w}" height="84" rx="13" fill="#101c31" stroke="#2c405d"/><circle cx="33" cy="42" r="20" fill="${f}" opacity=".09"/><path transform="translate(21 30)" d="${path}" stroke="${f}" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${txt(64,32,title)}${txt(64,63,value,28,f,700)}</g>`
+  const k=mobile?2:4,w=(W-32)/k-10,x=21+i%k*(w+10),y=20+Math.floor(i/k)*96,f=colors[i%4]
+  svg+=`<g transform="translate(${x} ${y})"><rect width="${w}" height="84" rx="13" fill="#101c31" stroke="#2c405d"/><circle cx="33" cy="42" r="20" fill="${f}" opacity=".09"/><path transform="translate(21 30)" d="${path}" stroke="${f}" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${txt(64,32,title)}${txt(64,63,value,i===7?20:28,f,700)}</g>`
  })
- const y0=mobile?242:140
+ const y0=mobile?434:236
  svg+=txt(L,y0,'Languages by code size',19,'white',700)
  langs.forEach(([name,size],i)=>{
   const w=(W-2*L-(cols-1)*30)/cols,x=L+i%cols*(w+30),y=y0+35+Math.floor(i/cols)*53
