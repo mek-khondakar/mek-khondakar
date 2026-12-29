@@ -1,15 +1,13 @@
-<a id="mek-top"></a>
-
-![MD Emran Khondakar • CSE student and aspiring web developer in Bangladesh](profile/intro.svg)
+![MD Emran Khondakar • CSE student and aspiring web developer in Bangladesh](https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/intro.svg)
 
 <p align="center">
-<a href="https://mek-khondakar.github.io/Emran-portfolio/"><img alt="Website" src="profile/links/website.svg"></a>
-<a href="mailto:mek.emran20@gmail.com"><img alt="Email" src="profile/links/email.svg"></a>
-<a href="https://wa.me/8801845344295"><img alt="WhatsApp" src="profile/links/whatsapp.svg"></a>
-<a href="https://m.me/mek.khondakar"><img alt="Messenger" src="profile/links/messenger.svg"></a>
-<a href="https://github.com/mek-khondakar"><img alt="GitHub" src="profile/links/github.svg"></a>
-<a href="https://www.linkedin.com/in/mek-emran"><img alt="LinkedIn" src="profile/links/linkedin.svg"></a>
-<a href="https://github.com/mek-khondakar?tab=repositories"><img alt="Repositories" src="profile/links/repositories.svg"></a>
+<a href="https://mek-khondakar.github.io/Emran-portfolio/"><img alt="Website" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/links/website.svg"></a>
+<a href="mailto:mek.emran20@gmail.com"><img alt="Email" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/links/email.svg"></a>
+<a href="https://wa.me/8801845344295"><img alt="WhatsApp" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/links/whatsapp.svg"></a>
+<a href="https://m.me/mek.khondakar"><img alt="Messenger" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/links/messenger.svg"></a>
+<a href="https://github.com/mek-khondakar"><img alt="GitHub" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/links/github.svg"></a>
+<a href="https://www.linkedin.com/in/mek-emran"><img alt="LinkedIn" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/links/linkedin.svg"></a>
+<a href="https://github.com/mek-khondakar?tab=repositories"><img alt="Repositories" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/links/repositories.svg"></a>
 </p>
 
 ## About me
@@ -45,7 +43,7 @@ I build tools for tasks I know from student life, from calculating a semester GP
 | 6 | <img src="profile/projects/cashfolio.svg" alt="Cashfolio · Chayer Mor" width="40"> | [**Cashfolio · Chayer Mor**](https://github.com/mek-khondakar/cashfolio "Code") | Business accounts & cash flow<br><img src="profile/stack-web.svg" alt="HTML, CSS, JS" height="20"> | 25 Dec 2026 | 29 Dec 2026 | [Live](https://mek-khondakar.github.io/cashfolio/) |
 | 7 | <img src="profile/projects/wallet-tracker.svg" alt="My Money Tracker" width="40"> | [**My Money Tracker**](https://github.com/mek-khondakar/wallet-tracker "Code") | Student budgets & daily expenses<br><img src="profile/stack-web.svg" alt="HTML, CSS, JS" height="20"> | 25 Dec 2026 | 29 Dec 2026 | [Live](https://mek-khondakar.github.io/wallet-tracker/) |
 | 8 | <a href="https://raw.githubusercontent.com/mek-khondakar/cgpa-calculator/main/docs/desktop-preview.jpg"><img src="profile/projects/cgpa-calculator.svg" alt="Gradefolio" width="40"></a> | [**Gradefolio**](https://github.com/mek-khondakar/cgpa-calculator "Code") | Weighted GPA/CGPA, semester history & CSV export<br><img src="profile/stack-web.svg" alt="HTML, CSS, JS" height="20"> | 25 Dec 2026 | 29 Dec 2026 | [Live](https://mek-khondakar.github.io/cgpa-calculator/) |
-| 9 | <a href="https://raw.githubusercontent.com/mek-khondakar/algorithm-visualizer/main/docs/desktop-preview.jpg"><img src="profile/projects/algorithm-visualizer.svg" alt="AlgoLab" width="40"></a> | [**AlgoLab**](https://github.com/mek-khondakar/algorithm-visualizer "Code") | Sorting, binary search, stacks & queues<br><img src="profile/stack-web.svg" alt="HTML, CSS, JS" height="20"> | 25 Dec 2026 | 29 Dec 2026 | [Live](https://mek-khondakar.github.io/algorithm-visualizer/) |
+| 9 | <a href="https://raw.githubusercontent.com/mek-khondakar/algorithm-visualizer/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/projects/algorithm-visualizer.svg" alt="AlgoLab" width="40"></a> | [**AlgoLab**](https://github.com/mek-khondakar/algorithm-visualizer "Code") | Sorting, binary search, stacks & queues<br><img src="profile/stack-web.svg" alt="HTML, CSS, JS" height="20"> | 25 Dec 2026 | 29 Dec 2026 | [Live](https://mek-khondakar.github.io/algorithm-visualizer/) |
 | 10 | <a href="https://raw.githubusercontent.com/mek-khondakar/bachelor-mess-manager/main/docs/desktop-preview.jpg"><img src="profile/projects/bachelor-mess-manager.svg" alt="Messmate" width="40"></a> | [**Messmate**](https://github.com/mek-khondakar/bachelor-mess-manager "Code") | Meal costs & monthly balances in BDT<br><img src="profile/stack-web.svg" alt="HTML, CSS, JS" height="20"> | 25 Dec 2026 | 29 Dec 2026 | [Live](https://mek-khondakar.github.io/bachelor-mess-manager/) |
 | 11 | <a href="https://raw.githubusercontent.com/mek-khondakar/university-student-manager/main/docs/desktop-preview.jpg"><img src="profile/projects/university-student-manager.svg" alt="Campus Desk" width="40"></a> | [**Campus Desk**](https://github.com/mek-khondakar/university-student-manager "Code") | Assignments, classes, exams & attendance<br><img src="profile/stack-web.svg" alt="HTML, CSS, JS" height="20"> | 25 Dec 2026 | 29 Dec 2026 | [Live](https://mek-khondakar.github.io/university-student-manager/) |
 
@@ -54,8 +52,8 @@ I build tools for tasks I know from student life, from calculating a semester GP
 ## GitHub activity
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity-mobile.svg?v=8">
-  <img width="100%" alt="Public repos, stars, contributions, best streak, languages and weekly activity" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity.svg?v=8">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity-mobile.svg?v=full8">
+  <img width="100%" alt="Public repos, stars, contributions, best streak, languages and weekly activity" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity.svg?v=full8">
 </picture>
 
 [![Animated calendar of my GitHub contributions](https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/calendar.svg?v=mint-hunt)](https://github.com/mek-khondakar#js-contribution-activity-description)
@@ -71,6 +69,6 @@ I'm open to entry-level IT opportunities, internships, collaborations and web de
 [Visit my mek.emran portfolio](https://mek-khondakar.github.io/Emran-portfolio/) · [Connect on LinkedIn](https://www.linkedin.com/in/mek-emran)
 
 
-[![Connect with MD Emran Khondakar on LinkedIn](profile/contact.svg)](https://www.linkedin.com/in/mek-emran)
+[![Connect with MD Emran Khondakar on LinkedIn](https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/426788fc680c6a7e9fa7665e0694c9a80a555178/profile/contact.svg)](https://www.linkedin.com/in/mek-emran)
 
-<p align="center"><a href="#mek-top"><img src="profile/top.svg" alt="Back to top"></a></p>
+<p align="center"><a href="#start-of-content"><img src="profile/top.svg" alt="Back to top"></a></p>
