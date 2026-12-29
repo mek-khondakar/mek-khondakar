@@ -55,6 +55,7 @@ c.weeks.forEach(({contributionDays:days},i)=>{
 
 // A closed route keeps the tail moving smoothly through the loop boundary.
 // Each target is reached by a short Manhattan path on the calendar grid.
+{
 const targets=[[2,1],[10,3],[17,0],[25,3],[34,1],[42,3],[50,0],
  [50,5],[43,4],[35,6],[27,4],[19,6],[11,4],[2,6]]
 let [x,y]=targets[0]
@@ -92,3 +93,5 @@ for(let i=4;i>=0;i--){
  <rect x="-6.4" y="-6.4" width="12.8" height="12.8" rx="3" fill="#78ffba" fill-opacity="${i?.13:.48}" stroke="#95ffcb" stroke-width="${2.1-i*.2}"/></g>`
 }
 save('calendar',225,grid+animation+'</g>')
+
+}
