@@ -1,7 +1,7 @@
 import {writeFileSync} from 'node:fs'
 const response=await fetch('https://api.github.com/graphql',{
  method:'POST',headers:{Authorization:'Bearer '+process.env.TOKEN,'Content-Type':'application/json'},
- body:JSON.stringify({query:`{user(login:"mek-khondakar"){
+ body:JSON.stringify({query:`{account:user(login:"mek-khondakar"){repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount}} user(login:"mek-khondakar"){
  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
  repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount nodes{stargazerCount languages(first:100){edges{size node{name}}}}}
  }}`})
@@ -15,30 +15,57 @@ for(const repo of r.nodes)for(const {size,node} of repo.languages.edges)
  sizes.set(node.name,(sizes.get(node.name)||0)+size)
 const colors=['#64efda','#82baff','#bf9aff','#ffbb87']
 const total=[...sizes.values()].reduce((a,b)=>a+b,0)
-const langs=[...sizes].sort((a,b)=>b[1]-a[1]).slice(0,3)
+const langs=[...sizes].sort((a,b)=>b[1]-a[1]).slice(0,sizes.size>8?7:8)
 const rest=total-langs.reduce((n,l)=>n+l[1],0)
 if(rest)langs.push(['Other',rest])
 const label=(x,y,s,t,f='white')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}">${t}</text>`
-function save(name,h,body){
- writeFileSync('profile/'+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 ${h}" font-family="Arial,sans-serif"><rect width="900" height="${h}" rx="24" fill="#101e36"/>${body}</svg>`)
+function save(name,h,body,width=900){
+ writeFileSync('profile/'+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${h}" font-family="Arial,sans-serif"><rect width="${width}" height="${h}" rx="24" fill="#101e36"/>${body}</svg>`)
 }
 const weeks=c.weeks.map(w=>w.contributionDays.reduce((n,d)=>n+d.contributionCount,0))
-let stats='',x=32
-;[[r.totalCount,'Public originals'],[r.nodes.reduce((s,n)=>s+n.stargazerCount,0),'Stars received'],[c.totalContributions,'Contributions · year']].forEach(([n,t],i)=>{
- stats+=label(32+i*282,62,46,n,colors[i])+label(32+i*282,99,25,t)
-})
-stats+=label(32,161,26,'Weekly contributions')+label(535,161,22,'Updated '+new Date().toISOString().slice(0,10)+' UTC','#adc5e4')
-weeks.forEach((n,i)=>{
- const h=n?Math.max(3,90*n/Math.max(...weeks)):1
- stats+=`<rect x="${32+i*15.5}" y="${270-h}" width="11" height="${h}" rx="3" fill="#67dccf"/>`
-})
-stats+=label(32,325,26,'Languages by code size · public, non-fork repositories')
-langs.forEach(([name,size],i)=>{
- const w=size/total*836
- stats+=`<rect x="${x}" y="352" width="${w}" height="16" fill="${colors[i]}"/>`+label(32+i*211,410,23,name.replaceAll('&','&amp;').replaceAll('<','&lt;'),colors[i])+label(32+i*211,444,25,(100*size/total).toFixed(1)+'%')
- x+=w
-})
-save('activity',475,stats)
+const days=c.weeks.flatMap(w=>w.contributionDays)
+let best=0,run=0
+for(const d of days){
+ run=d.contributionCount?run+1:0
+ best=Math.max(best,run)
+}
+const palette={HTML:'#ed5933',JavaScript:'#f1df54',CSS:'#9960c9',TypeScript:'#438cd1',Python:'#498ac1',C:'#97a4be',Shell:'#afe45f',Other:'#9daec4'}
+const cards=[
+ ['Public repos',result.data.account.repositories.totalCount,'M4 3h16v18H4z M8 3v18 M11 8h6'],
+ ['Stars',r.nodes.reduce((sum,n)=>sum+n.stargazerCount,0),'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z'],
+ ['Contributions',c.totalContributions,'M1 12h5l3-9 5 18 3-9h6'],
+ ['Best streak',best+(best===1?' day':' days'),'M14 2 4 14h7l-1 8 10-13h-7Z']
+]
+const stamp=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date()).replace(',',' · ').toUpperCase()
+for(const mobile of [false,true]){
+ const W=mobile?450:900, cols=mobile?1:2, L=mobile?20:28
+ const chartY=(mobile?252:146)+Math.ceil(langs.length/cols)*53+35,H=chartY+155
+ const txt=(x,y,t,size=16,color='#d6e2f6',weight=400,anchor='start')=>
+  `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}">${String(t).replaceAll('&','&amp;').replaceAll('<','&lt;')}</text>`
+ let svg=`<defs><linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#142745"/><stop offset="1" stop-color="#090f1f"/></linearGradient><linearGradient id="bar" x2="0" y2="1"><stop stop-color="#61efd8"/><stop offset="1" stop-color="#589aff"/></linearGradient></defs><rect width="${W}" height="${H}" rx="24" fill="url(#bg)"/>`
+ cards.forEach(([title,value,path],i)=>{
+  const k=mobile?2:4,w=(W-32)/k-10,x=21+i%k*(w+10),y=20+Math.floor(i/k)*96,f=colors[i]
+  svg+=`<g transform="translate(${x} ${y})"><rect width="${w}" height="84" rx="13" fill="#101c31" stroke="#2c405d"/><circle cx="33" cy="42" r="20" fill="${f}" opacity=".09"/><path transform="translate(21 30)" d="${path}" stroke="${f}" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${txt(64,32,title)}${txt(64,63,value,28,f,700)}</g>`
+ })
+ const y0=mobile?242:140
+ svg+=txt(L,y0,'Languages by code size',19,'white',700)
+ langs.forEach(([name,size],i)=>{
+  const w=(W-2*L-(cols-1)*30)/cols,x=L+i%cols*(w+30),y=y0+35+Math.floor(i/cols)*53
+  const pct=100*size/total,f=palette[name]||['#95a6ff','#fd9aa9','#c1eb60'][i%3]
+  svg+=txt(x,y,name,17)+txt(x+w,y,pct<.1?'<0.1%':pct.toFixed(1)+'%',16,'#cbdbef',400,'end')
+  svg+=`<circle cx="${x+w-80}" cy="${y-5}" r="4" fill="${f}"/><rect x="${x}" y="${y+11}" width="${w}" height="7" rx="3.5" fill="#263851"/><rect x="${x}" y="${y+11}" width="${Math.max(2,w*pct/100)}" height="7" rx="3.5" fill="${f}"/>`
+ })
+ const y=chartY
+ svg+=txt(L,y,'Weekly activity',19,'white',700)+txt(W-L,y,days[0].date+' / '+days.at(-1).date,15,'#b6c9df',400,'end')
+ for(const t of [18,56,94])svg+=`<path d="M${L} ${y+t}H${W-L}" stroke="#2b405b" stroke-dasharray="3 5"/>`
+ const step=(W-2*L)/weeks.length
+ weeks.forEach((n,i)=>{
+  const h=n?Math.max(5,76*n/Math.max(...weeks)):2
+  svg+=`<rect x="${L+step*(i+.2)}" y="${y+94-h}" width="${step*.6}" height="${h}" rx="2" fill="${n?'url(#bar)':'#40516a'}"><title>${n} contributions</title></rect>`
+ })
+ svg+=`<path d="M${L} ${y+112}H${W-L}" stroke="#27384e"/><circle cx="${L+5}" cy="${y+133}" r="4" fill="#60ead3"/>`+txt(L+20,y+138,'Last updated · '+stamp+' (UTC+6)',mobile?14:15,'#a7dadf')
+ save(mobile?'activity-mobile':'activity',H,svg,W)
+}
 let grid=label(24,40,25,'Contribution calendar'),month=''
 const levels=['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE']
 c.weeks.forEach(({contributionDays:days},i)=>{
