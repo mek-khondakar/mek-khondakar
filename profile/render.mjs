@@ -39,7 +39,7 @@ langs.forEach(([name,size],i)=>{
  x+=w
 })
 save('activity',475,stats)
-let grid=label(24,40,25,'Contribution calendar'),path='',month=''
+let grid=label(24,40,25,'Contribution calendar'),month=''
 const levels=['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE']
 c.weeks.forEach(({contributionDays:days},i)=>{
  const x=24+i*16
@@ -51,6 +51,44 @@ c.weeks.forEach(({contributionDays:days},i)=>{
  const fill=['#243551','#17616b','#21998b','#43cbae','#8affd1'][levels.indexOf(d.contributionLevel)]
  grid+=`<rect x="${x}" y="${y}" rx="3" width="13" height="13" fill="${fill}"/>`
  }
- for(const d of i%2?[...days].reverse():days)path+=(path?'L':'M')+(x+6)+' '+(98+d.weekday*16)
 })
-save('calendar',225,grid+`<style>@media(prefers-reduced-motion:reduce){g{display:none}}</style><g>`+Array.from({length:9},(_,i)=>`<circle r="${6-i*.4}" fill="${i?'#ba99ff':'white'}" opacity="${1-i*.09}"><animateMotion path="${path}" dur="36s" begin="${i*.097}s" repeatCount="indefinite"/></circle>`).join('')+'</g>')
+
+// A closed route keeps the tail moving smoothly through the loop boundary.
+// Each target is reached by a short Manhattan path on the calendar grid.
+const targets=[[2,1],[10,3],[17,0],[25,3],[34,1],[42,3],[50,0],
+ [50,5],[43,4],[35,6],[27,4],[19,6],[11,4],[2,6]]
+let [x,y]=targets[0]
+const points=[[x,y]], meals=[]
+for(const [tx,ty] of [...targets.slice(1),targets[0]]){
+ const start=points.length-1
+ const move=(a,b)=>{
+  while(x!==a||y!==b){
+   x+=Math.sign(a-x)
+   y+=Math.sign(b-y)
+   points.push([x,y])
+  }
+ }
+ const mid=Math.round((x+tx)/2)
+ move(mid,y)
+ move(mid,ty)
+ move(tx,ty)
+ meals.push({tx,ty,start,end:points.length-1})
+}
+const steps=points.length-1, duration=steps*0.16
+const route=points.map(([a,b],i)=>(i?'L':'M')+(30.5+16*a)+' '+(98.5+16*b)).join('')
+let animation='<style>@media(prefers-reduced-motion:reduce){.hunt{display:none}}</style><g class="hunt">'
+for(const {tx,ty,start,end} of meals){
+ const times=[0],visible=[start===0?1:0]
+ if(start){times.push(start/steps);visible.push(1)}
+ if(end<steps){times.push(end/steps);visible.push(0)}
+ times.push(1);visible.push(0)
+ animation+=`<g transform="translate(${30.5+tx*16} ${98.5+ty*16})" opacity="0">
+ <animate attributeName="opacity" calcMode="discrete" keyTimes="${times.join(';')}" values="${visible.join(';')}" dur="${duration}s" repeatCount="indefinite"/>
+ <circle r="6" fill="none" stroke="#ffd28a"><animate attributeName="r" values="5;10" dur="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite"/></circle>
+ <circle r="4.6" fill="#ffbc57" stroke="#482e15"/><circle cx="-1.2" cy="-1.2" r="1.6" fill="#fff6c9"/></g>`
+}
+for(let i=4;i>=0;i--){
+ animation+=`<g opacity="${1-i*.19}"><animateMotion path="${route}" calcMode="paced" begin="${(i-steps)*.16}s" dur="${duration}s" repeatCount="indefinite"/>
+ <rect x="-6.4" y="-6.4" width="12.8" height="12.8" rx="3" fill="#78ffba" fill-opacity="${i?.13:.48}" stroke="#95ffcb" stroke-width="${2.1-i*.2}"/></g>`
+}
+save('calendar',225,grid+animation+'</g>')
