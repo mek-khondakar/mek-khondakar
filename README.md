@@ -18,13 +18,17 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 ## Skills & Tools
 
-![HTML5, CSS3, JavaScript and Git](profile/skills.svg)
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/skills-mobile.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/skills.svg?v=logos" alt="HTML5, CSS3, JavaScript, C, Chrome, Supabase, Git and GitHub">
+</picture>
 
 | Skills & tools | How I use them |
 | --- | --- |
 | **Front end**<br>HTML5, CSS3 | Responsive layouts and accessible forms |
 | **Coding**<br>JavaScript, C | Logic, algorithms and coding exercises |
-| **Browser apps**<br>JavaScript, localStorage | Interactive dashboards and saved preferences |
+| **Browser apps**<br>Chrome, JavaScript, localStorage | MEK Space widgets and saved preferences |
+| **Website data**<br>Supabase | Product catalogue management for Ruhee Pharma |
 | **Publishing**<br>Git, GitHub, GitHub Pages | Version control and live demos |
 
 ## Featured projects
