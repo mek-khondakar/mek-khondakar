@@ -1,9 +1,12 @@
 ![MD Emran Khondakar • CSE student and aspiring web developer in Bangladesh](profile/intro.svg)
 
 <p align="center">
-<a href="https://mek-khondakar.github.io/Emran-portfolio/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-135c64?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white"></a>
-<a href="https://www.linkedin.com/in/mek-emran"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-16599a?style=for-the-badge"></a>
-<a href="https://github.com/mek-khondakar?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repositories-262448?style=for-the-badge&amp;logo=github"></a>
+<a href="https://mek-khondakar.github.io/Emran-portfolio/"><img alt="Website" src="profile/links/website.svg"></a>
+<a href="mailto:mek.emran20@gmail.com"><img alt="Email" src="profile/links/email.svg"></a>
+<a href="https://m.me/mek.khondakar"><img alt="Messenger" src="profile/links/messenger.svg"></a>
+<a href="https://github.com/mek-khondakar"><img alt="GitHub" src="profile/links/github.svg"></a>
+<a href="https://www.linkedin.com/in/mek-emran"><img alt="LinkedIn" src="profile/links/linkedin.svg"></a>
+<a href="https://github.com/mek-khondakar?tab=repositories"><img alt="Repositories" src="profile/links/repositories.svg"></a>
 </p>
 
 ## About me
