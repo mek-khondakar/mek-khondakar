@@ -16,37 +16,37 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 ![HTML5, CSS3, JavaScript and Git](profile/skills.svg)
 
-| Focus | Tools | How I use them |
-| --- | --- | --- |
-| Front end | HTML5, CSS3 | Responsive layouts and accessible forms |
-| Programming | JavaScript, C | Logic, algorithms and coding exercises |
-| Browser apps | JavaScript, localStorage | Interactive dashboards and saved preferences |
-| Publishing | Git, GitHub, GitHub Pages | Version control and live demos |
+| Skills & tools | How I use them |
+| --- | --- |
+| **Front end**<br>HTML5, CSS3 | Responsive layouts and accessible forms |
+| **Coding**<br>JavaScript, C | Logic, algorithms and coding exercises |
+| **Browser apps**<br>JavaScript, localStorage | Interactive dashboards and saved preferences |
+| **Publishing**<br>Git, GitHub, GitHub Pages | Version control and live demos |
 
 ## Featured projects
 
-| Project | What it does | Explore |
-| --- | --- | --- |
-| **Ruhee Pharma**<br><a href="https://raw.githubusercontent.com/mek-khondakar/ruhee-pharma/main/assets/logo.png"><img src="https://raw.githubusercontent.com/mek-khondakar/ruhee-pharma/main/assets/logo.png" alt="Ruhee Pharma brand logo" width="108"></a> | Bilingual pharmaceutical distribution website with responsive catalogue, search, filters and Supabase-backed website management | [Live](https://mek-khondakar.github.io/ruhee-pharma/) · [Code](https://github.com/mek-khondakar/ruhee-pharma) |
-| **MEK Space**<br><a href="https://raw.githubusercontent.com/mek-khondakar/mek-space/main/docs/dashboard-en.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/mek-space/main/docs/dashboard-en.jpg" alt="View full MEK Space dashboard screenshot" width="108"></a> | Bilingual Chrome new-tab extension with app shortcuts, live weather, calendar, focus timer and customizable widgets | [Live](https://mek-khondakar.github.io/mek-space/) · [Code](https://github.com/mek-khondakar/mek-space) |
-| **Khondakar's Shop** (demo) | Responsive bilingual e-commerce storefront with product search, cart, inventory and owner admin workspace | [Live](https://matir-haat-emran.uttara-unive-8164.chatgpt.site) · [Code](https://github.com/mek-khondakar/khondakars-shop) |
-| **Yeasin Khondaker Sagor — Portfolio** | Responsive professional portfolio with CV preview, career history, gallery and animated light/dark navigation | [Live](https://mek-khondakar.github.io/yeasin-khondaker-sagor-portfolio/) · [Code](https://github.com/mek-khondakar/yeasin-khondaker-sagor-portfolio) |
-| **Personal Portfolio**<br><a href="https://raw.githubusercontent.com/mek-khondakar/Emran-portfolio/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/Emran-portfolio/main/docs/desktop-preview.jpg" alt="View full Emran portfolio desktop screenshot" width="108"></a> | Education, skills, experience and selected projects | [Live](https://mek-khondakar.github.io/Emran-portfolio/) · [Code](https://github.com/mek-khondakar/Emran-portfolio) |
-| **Cashfolio · Chayer Mor** | Small-business accounting and cashflow tracker | [Live](https://mek-khondakar.github.io/cashfolio/) · [Code](https://github.com/mek-khondakar/cashfolio) |
-| **My Money Tracker** | Student budgeting, daily expenses and personal finances | [Live](https://mek-khondakar.github.io/wallet-tracker/) · [Code](https://github.com/mek-khondakar/wallet-tracker) |
-| **Gradefolio**<br><a href="https://raw.githubusercontent.com/mek-khondakar/cgpa-calculator/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/cgpa-calculator/main/docs/desktop-preview.jpg" alt="View full Gradefolio screenshot" width="108"></a> | Credit-weighted GPA and CGPA with semester history and CSV export | [Live](https://mek-khondakar.github.io/cgpa-calculator/) · [Code](https://github.com/mek-khondakar/cgpa-calculator) |
-| **AlgoLab**<br><a href="https://raw.githubusercontent.com/mek-khondakar/algorithm-visualizer/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/algorithm-visualizer/main/docs/desktop-preview.jpg" alt="View full AlgoLab screenshot" width="108"></a> | Step-by-step sorting, binary search, stacks and queues | [Live](https://mek-khondakar.github.io/algorithm-visualizer/) · [Code](https://github.com/mek-khondakar/algorithm-visualizer) |
-| **Messmate**<br><a href="https://raw.githubusercontent.com/mek-khondakar/bachelor-mess-manager/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/bachelor-mess-manager/main/docs/desktop-preview.jpg" alt="View full Messmate screenshot" width="108"></a> | Shared meal costs and monthly balances in Bangladeshi taka | [Live](https://mek-khondakar.github.io/bachelor-mess-manager/) · [Code](https://github.com/mek-khondakar/bachelor-mess-manager) |
-| **Campus Desk**<br><a href="https://raw.githubusercontent.com/mek-khondakar/university-student-manager/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/university-student-manager/main/docs/desktop-preview.jpg" alt="View full Campus Desk screenshot" width="108"></a> | Assignments, class schedules, exams and course attendance | [Live](https://mek-khondakar.github.io/university-student-manager/) · [Code](https://github.com/mek-khondakar/university-student-manager) |
+| Project | What it does |
+| --- | --- |
+| **Ruhee Pharma**<br><a href="https://raw.githubusercontent.com/mek-khondakar/ruhee-pharma/main/assets/logo.png"><img src="https://raw.githubusercontent.com/mek-khondakar/ruhee-pharma/main/assets/logo.png" alt="Ruhee Pharma brand logo" width="108"></a> | Bilingual pharmaceutical distribution website with responsive catalogue, search, filters and Supabase-backed website management<br>[Live](https://mek-khondakar.github.io/ruhee-pharma/) · [Code](https://github.com/mek-khondakar/ruhee-pharma) |
+| **MEK Space**<br><a href="https://raw.githubusercontent.com/mek-khondakar/mek-space/main/docs/dashboard-en.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/mek-space/main/docs/dashboard-en.jpg" alt="View full MEK Space dashboard screenshot" width="108"></a> | Bilingual Chrome new-tab extension with app shortcuts, live weather, calendar, focus timer and customizable widgets<br>[Live](https://mek-khondakar.github.io/mek-space/) · [Code](https://github.com/mek-khondakar/mek-space) |
+| **Khondakar's Shop** (demo) | Responsive bilingual e-commerce storefront with product search, cart, inventory and owner admin workspace<br>[Live](https://matir-haat-emran.uttara-unive-8164.chatgpt.site) · [Code](https://github.com/mek-khondakar/khondakars-shop) |
+| **Yeasin Khondaker Sagor — Portfolio** | Responsive professional portfolio with CV preview, career history, gallery and animated light/dark navigation<br>[Live](https://mek-khondakar.github.io/yeasin-khondaker-sagor-portfolio/) · [Code](https://github.com/mek-khondakar/yeasin-khondaker-sagor-portfolio) |
+| **Personal Portfolio**<br><a href="https://raw.githubusercontent.com/mek-khondakar/Emran-portfolio/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/Emran-portfolio/main/docs/desktop-preview.jpg" alt="View full Emran portfolio desktop screenshot" width="108"></a> | Education, skills, experience and selected projects<br>[Live](https://mek-khondakar.github.io/Emran-portfolio/) · [Code](https://github.com/mek-khondakar/Emran-portfolio) |
+| **Cashfolio · Chayer Mor** | Small-business accounting and cashflow tracker<br>[Live](https://mek-khondakar.github.io/cashfolio/) · [Code](https://github.com/mek-khondakar/cashfolio) |
+| **My Money Tracker** | Student budgeting, daily expenses and personal finances<br>[Live](https://mek-khondakar.github.io/wallet-tracker/) · [Code](https://github.com/mek-khondakar/wallet-tracker) |
+| **Gradefolio**<br><a href="https://raw.githubusercontent.com/mek-khondakar/cgpa-calculator/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/cgpa-calculator/main/docs/desktop-preview.jpg" alt="View full Gradefolio screenshot" width="108"></a> | Credit-weighted GPA and CGPA with semester history and CSV export<br>[Live](https://mek-khondakar.github.io/cgpa-calculator/) · [Code](https://github.com/mek-khondakar/cgpa-calculator) |
+| **AlgoLab**<br><a href="https://raw.githubusercontent.com/mek-khondakar/algorithm-visualizer/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/algorithm-visualizer/main/docs/desktop-preview.jpg" alt="View full AlgoLab screenshot" width="108"></a> | Step-by-step sorting, binary search, stacks and queues<br>[Live](https://mek-khondakar.github.io/algorithm-visualizer/) · [Code](https://github.com/mek-khondakar/algorithm-visualizer) |
+| **Messmate**<br><a href="https://raw.githubusercontent.com/mek-khondakar/bachelor-mess-manager/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/bachelor-mess-manager/main/docs/desktop-preview.jpg" alt="View full Messmate screenshot" width="108"></a> | Shared meal costs and monthly balances in Bangladeshi taka<br>[Live](https://mek-khondakar.github.io/bachelor-mess-manager/) · [Code](https://github.com/mek-khondakar/bachelor-mess-manager) |
+| **Campus Desk**<br><a href="https://raw.githubusercontent.com/mek-khondakar/university-student-manager/main/docs/desktop-preview.jpg"><img src="https://raw.githubusercontent.com/mek-khondakar/university-student-manager/main/docs/desktop-preview.jpg" alt="View full Campus Desk screenshot" width="108"></a> | Assignments, class schedules, exams and course attendance<br>[Live](https://mek-khondakar.github.io/university-student-manager/) · [Code](https://github.com/mek-khondakar/university-student-manager) |
  
 ### Coursework
 
-| Project | Exercise | Explore |
-| --- | --- | --- |
-| **Web Development Practice** | Foundational HTML and CSS exercises | [Live](https://mek-khondakar.github.io/web-development-practice/) · [Code](https://github.com/mek-khondakar/web-development-practice) |
-| **Emergency Directory** | JavaScript coursework with simulated interactions | [Live](https://mek-khondakar.github.io/emergency-directory-demo/) · [Code](https://github.com/mek-khondakar/emergency-directory-demo) |
-| **Flower Shop** | Responsive storefront coursework | [Live](https://mek-khondakar.github.io/flower-shop-website/) · [Code](https://github.com/mek-khondakar/flower-shop-website) |
-| **Dark Landing Page** | Responsive landing-page coursework | [Live](https://mek-khondakar.github.io/dark-landing-page/) · [Code](https://github.com/mek-khondakar/dark-landing-page) |
+| Project | Exercise |
+| --- | --- |
+| **Web Development Practice** | Foundational HTML and CSS exercises<br>[Live](https://mek-khondakar.github.io/web-development-practice/) · [Code](https://github.com/mek-khondakar/web-development-practice) |
+| **Emergency Directory** | JavaScript coursework with simulated interactions<br>[Live](https://mek-khondakar.github.io/emergency-directory-demo/) · [Code](https://github.com/mek-khondakar/emergency-directory-demo) |
+| **Flower Shop** | Responsive storefront coursework<br>[Live](https://mek-khondakar.github.io/flower-shop-website/) · [Code](https://github.com/mek-khondakar/flower-shop-website) |
+| **Dark Landing Page** | Responsive landing-page coursework<br>[Live](https://mek-khondakar.github.io/dark-landing-page/) · [Code](https://github.com/mek-khondakar/dark-landing-page) |
 
 ## Learning journey
 
