@@ -59,7 +59,7 @@ The finance apps are public interactive demos with empty browser-local records. 
 
 ![Public repositories, stars, weekly contributions and languages by code size](profile/activity.svg)
 
-[![Animated calendar of my GitHub contributions](profile/calendar.svg)](https://github.com/mek-khondakar#js-contribution-activity-description)
+[![Animated calendar of my GitHub contributions](profile/calendar.svg?v=mint-hunt)](https://github.com/mek-khondakar#js-contribution-activity-description)
 
 [Daily GitHub snapshot](https://github.com/mek-khondakar/mek-khondakar/actions/workflows/mek-profile.yml) · Language shares are based on bytes in public, non-fork repositories.
 
