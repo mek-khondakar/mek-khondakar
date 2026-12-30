@@ -2,7 +2,7 @@ name: Public profile
 on:
   workflow_dispatch:
   schedule:
-    - cron: '27 2 * * *'
+    - cron: '27 2,8,14,20 * * *'
   push:
     paths: ['.github/workflows/mek-profile.yml', 'profile/render.mjs', 'profile/projects.mjs', 'profile/projects.test.mjs', 'profile/project-order.json', 'profile/portrait.py', 'profile/portrait-map.txt']
 permissions:
