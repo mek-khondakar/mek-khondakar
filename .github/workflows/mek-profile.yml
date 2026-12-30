@@ -4,15 +4,16 @@ on:
   schedule:
     - cron: '27 2 * * *'
   push:
-    paths: ['.github/workflows/mek-profile.yml', 'profile/render.mjs', 'profile/portrait.py', 'profile/portrait-map.txt']
+    paths: ['.github/workflows/mek-profile.yml', 'profile/render.mjs', 'profile/projects.mjs', 'profile/projects.test.mjs', 'profile/project-order.json', 'profile/portrait.py', 'profile/portrait-map.txt']
 permissions:
   contents: write
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - run: node profile/projects.test.mjs
       - run: node profile/render.mjs
         env:
           TOKEN: ${{ github.token }}
@@ -26,5 +27,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/project-table/row-*.svg README.md profile/activity.svg profile/activity-mobile.svg profile/calendar.svg profile/portrait.gif
+          git add profile/project-order.json profile/project-table/row-*.svg profile/project-table/logo-*.svg README.md profile/activity.svg profile/activity-mobile.svg profile/calendar.svg profile/portrait.gif
           git diff --cached --quiet || (git commit -m "Refresh public profile data" && git push)

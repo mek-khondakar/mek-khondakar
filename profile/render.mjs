@@ -1,15 +1,31 @@
 import {writeFileSync,readFileSync} from 'node:fs'
-const response=await fetch('https://api.github.com/graphql',{
- method:'POST',headers:{Authorization:'Bearer '+process.env.TOKEN,'Content-Type':'application/json'},
- body:JSON.stringify({query:`{account:user(login:"mek-khondakar"){repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount}} user(login:"mek-khondakar"){
+import {syncProjects} from './projects.mjs'
+
+const query=`query($after:String){user(login:"mek-khondakar"){
  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
- repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount nodes{name createdAt defaultBranchRef{target{... on Commit{committedDate}}} forkCount stargazerCount languages(first:100){edges{size node{name}}}}}
- }}`})
-})
-const result=await response.json()
-if(!response.ok||result.errors)throw Error(JSON.stringify(result.errors||response.status))
-const {repositories:r,contributionsCollection:{contributionCalendar:c}}=result.data.user
-if(r.totalCount!==r.nodes.length||c.weeks.length<52)throw Error('Incomplete data')
+ repositories(first:50,after:$after,privacy:PUBLIC,ownerAffiliations:OWNER,orderBy:{field:CREATED_AT,direction:ASC}){
+ totalCount pageInfo{hasNextPage endCursor} nodes{
+ databaseId name createdAt isFork description homepageUrl
+ defaultBranchRef{target{... on Commit{committedDate}}}
+ forkCount stargazerCount languages(first:100,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}
+ }}}}`
+const all=[]
+let after=null,c,expected
+do {
+ const response=await fetch('https://api.github.com/graphql',{
+  method:'POST',headers:{Authorization:'Bearer '+process.env.TOKEN,'Content-Type':'application/json'},
+  body:JSON.stringify({query,variables:{after}})
+ })
+ const result=await response.json()
+ if(!response.ok||result.errors)throw Error(JSON.stringify(result.errors||response.status))
+ const user=result.data.user,page=user.repositories
+ c=user.contributionsCollection.contributionCalendar
+ expected=page.totalCount
+ all.push(...page.nodes)
+ after=page.pageInfo.hasNextPage?page.pageInfo.endCursor:null
+}while(after)
+if(all.length!==expected||new Set(all.map(x=>x.databaseId)).size!==expected||all.some(x=>!x.databaseId)||c.weeks.length<52)throw Error('Incomplete data')
+const r={nodes:all.filter(x=>!x.isFork)}
 const sizes=new Map()
 for(const repo of r.nodes)for(const {size,node} of repo.languages.edges)
  sizes.set(node.name,(sizes.get(node.name)||0)+size)
@@ -31,7 +47,7 @@ for(const d of days){
 }
 const palette={HTML:'#ed5933',JavaScript:'#f1df54',CSS:'#9960c9',TypeScript:'#438cd1',Python:'#498ac1',C:'#97a4be',Shell:'#afe45f',Other:'#9daec4'}
 const cards=[
- ['Public repos',result.data.account.repositories.totalCount,'M4 3h16v18H4z M8 3v18 M11 8h6'],
+ ['Public repos',all.length,'M4 3h16v18H4z M8 3v18 M11 8h6'],
  ['Stars',r.nodes.reduce((sum,n)=>sum+n.stargazerCount,0),'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z'],
  ['Contributions',c.totalContributions,'M1 12h5l3-9 5 18 3-9h6'],
  ['Best streak',best+(best===1?' day':' days'),'M14 2 4 14h7l-1 8 10-13h-7Z']
@@ -141,7 +157,7 @@ const readme=readFileSync('README.md','utf8')
 const dateBD=iso=>new Intl.DateTimeFormat('en-GB',{
  timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric'
 }).format(new Date(iso))
-const updated=readme.replace(/## Featured projects\n[\s\S]*?(?=\n## )/,section=>{
+const curated=readme.replace(/## Featured projects\n[\s\S]*?(?=\n## )/,section=>{
  const lines=section.split('\n')
  const header=lines.indexOf('| # | Logo | Project | Features | Live |')
  if(header>=0){
@@ -151,13 +167,15 @@ const updated=readme.replace(/## Featured projects\n[\s\S]*?(?=\n## )/,section=>
  return lines.map(line=>{
   if(!/^\| \d+ \|/.test(line))return line
   const cells=line.split(' | ')
+  if(Number(cells[0].slice(2))>11)return line
   if(cells.length!==(header>=0?5:7))return line
   const name=cells[2].match(/github\.com\/mek-khondakar\/([\w.-]+) "Code"/)?.[1]
   const repo=r.nodes.find(n=>n.name.toLowerCase()===name?.toLowerCase())
-  if(!repo?.defaultBranchRef?.target?.committedDate)throw Error('Missing project dates for '+name)
+  if(!repo?.defaultBranchRef?.target?.committedDate)return line
   return [...cells.slice(0,4),dateBD(repo.createdAt),dateBD(repo.defaultBranchRef.target.committedDate),cells.at(-1)].join(' | ')
  }).join('\n')
 })
+const updated=await syncProjects(curated,all,dateBD)
 if(updated!==readme)writeFileSync('README.md',updated)
 
 function renderProjectRows(markdown, read, write) {
@@ -170,6 +188,7 @@ function renderProjectRows(markdown, read, write) {
  for(const line of markdown.split('\n').filter(l=>/^\| \d+ \|/.test(l)&&l.includes(' "Code"'))){
   const [num,,project,features,start,end]=line.split(' | ')
   const i=Number(num.slice(2))-1
+  if(i>=11)continue
   const color=['#006e69','#924510','#185aa0','#156840','#654499'][i%5]
   const name=project.split('**')[1].replace(' — ',' ')
   const lines=wrap(name,18), desc=wrap(features.split('<br>')[0],34)
