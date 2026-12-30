@@ -68,7 +68,7 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 
 
-<p align="center"><a href="https://github.com/mek-khondakar"><img src="profile/views-eye.svg" height="36" alt=""><img src="https://komarev.com/ghpvc/?username=mek-khondakar&color=15676b&style=flat-square&label=Profile+views" height="36" alt="Profile views"><img src="profile/views-glow.svg" height="36" alt=""></a></p>
+<p align="center"><a href="https://github.com/mek-khondakar"><img src="profile/views-eye.svg" height="36" alt=""><img src="https://komarev.com/ghpvc/?username=mek-khondakar&color=15676b&style=flat-square&label=Profile+views" width="185" height="36" alt="Profile views"><img src="profile/views-glow.svg" height="36" alt=""></a></p>
 
 ## Let's connect
 
