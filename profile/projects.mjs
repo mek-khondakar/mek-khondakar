@@ -107,15 +107,28 @@ async function syncProjects(markdown,all,dateBD){
  const file='profile/project-order.json'
  const state=JSON.parse(readFileSync(file,'utf8'))
  const list=plan(state,all)
- const rows=[]
+ const rows=[], portfolio=[]
  for(const repo of list){
   if(!/^[a-zA-Z0-9._-]+$/.test(repo.name))throw Error('Unsupported repository name')
   const meta=await assets(repo)
+  portfolio.push(portfolioEntry(repo,meta))
   rows.push(draw(repo,12+rows.length,meta,dateBD,writeFileSync))
  }
  const result=merge(markdown,rows)
+ writeFileSync('profile/portfolio-projects.json',JSON.stringify(portfolio,null,2)+'\n')
  writeFileSync(file,JSON.stringify(state,null,2)+'\n')
  console.log('Public repositories:',all.length,'Automatic projects:',rows.length)
  return result
 }
 export {syncProjects,plan,draw,merge,home}
+
+export function portfolioEntry(repo,meta){
+ return {
+  id:String(repo.databaseId),
+  name:repo.name,
+  description:(repo.description||'').trim(),
+  languages:repo.languages.edges.slice(0,3).map(edge=>edge.node.name),
+  live:home(meta.url),
+  fork:repo.isFork
+ }
+}

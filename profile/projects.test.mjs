@@ -28,3 +28,8 @@ check(plan(state,base).length===0)
 check(plan(state,[...base,rename])[0].name==='renamed')
 check(plan(state,Array.from({length:120},(_,i)=>fixture(500+i,'project-'+i))).length===120)
 console.log('Featured projects checks passed')
+import {portfolioEntry} from './projects.mjs'
+const item=portfolioEntry(fresh,{url:'https://example.org/'})
+check(item.id==='222'&&item.name===fresh.name&&item.languages[0]==='JavaScript'&&item.live==='https://example.org/')
+check(portfolioEntry(fresh,{url:'javascript:alert(1)'}).live==='')
+check(portfolioEntry({...fresh,description:null,languages:{edges:[]}},{url:''}).languages.length===0)
