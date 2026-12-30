@@ -64,9 +64,9 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 [![Animated calendar of my GitHub contributions](https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/calendar.svg?v=mint-hunt)](https://github.com/mek-khondakar#js-contribution-activity-description)
 
-[Daily GitHub snapshot](https://github.com/mek-khondakar/mek-khondakar/actions/workflows/mek-profile.yml) · Streaks count consecutive active days in the displayed period, ending on the last date shown for the current streak. Top weekday is ranked by total contributions. Stars, forks and language shares cover public, non-fork repositories.
 
-![Profile views](https://komarev.com/ghpvc/?username=mek-khondakar&color=15676b&style=flat-square&label=Profile+views) <sub>Estimated badge loads, including repeat visits.</sub>
+
+![Profile views](https://komarev.com/ghpvc/?username=mek-khondakar&color=15676b&style=flat-square&label=Profile+views) 
 
 ## Let's connect
 
