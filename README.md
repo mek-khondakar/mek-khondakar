@@ -23,13 +23,10 @@ I build tools for tasks I know from student life, from calculating a semester GP
   <img width="100%" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/e4d5de22e8583f90c57130c40ac46f2d1ed2bfa8/profile/skills.svg?v=extension" alt="HTML5, CSS3, JavaScript, C, Chrome Extensions, Supabase, Git and GitHub">
 </picture>
 
-| Skills & tools | How I use them |
-| --- | --- |
-| **Front end**<br>HTML5, CSS3 | Responsive layouts and accessible forms |
-| **Coding**<br>JavaScript, C | Logic, algorithms and coding exercises |
-| **Browser apps**<br>Chrome, JavaScript, localStorage | MEK Space widgets and saved preferences |
-| **Website data**<br>Supabase | Product catalogue management for Ruhee Pharma |
-| **Publishing**<br>Git, GitHub, GitHub Pages | Version control and live demos |
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/main/profile/skill-table-mobile.svg">
+  <img width="100%" src="profile/skill-table.svg" alt="Front end — HTML5, CSS3 — Responsive layouts and accessible forms. Coding — JavaScript, C — Logic, algorithms and coding exercises. Browser apps — Chrome, JavaScript, localStorage — MEK Space widgets and saved preferences. Website data — Supabase — Product catalogue management for Ruhee Pharma. Publishing — Git, GitHub, GitHub Pages — Version control and live demos">
+</picture>
 
 ## Featured projects
 
