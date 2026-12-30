@@ -24,8 +24,8 @@ I build tools for tasks I know from student life, from calculating a semester GP
 </picture>
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/main/profile/skill-table-mobile.svg?v=light">
-  <img width="100%" src="profile/skill-table.svg?v=light" alt="Front end — HTML5, CSS3 — Responsive layouts and accessible forms. Coding — JavaScript, C — Logic, algorithms and coding exercises. Browser apps — Chrome, JavaScript, localStorage — MEK Space widgets and saved preferences. Website data — Supabase — Product catalogue management for Ruhee Pharma. Publishing — Git, GitHub, GitHub Pages — Version control and live demos">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/227d6b029c9a8345df730c9c84c0b8aae3bf61cb/profile/skill-table-mobile.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/227d6b029c9a8345df730c9c84c0b8aae3bf61cb/profile/skill-table.svg" alt="Front end — HTML5, CSS3 — Responsive layouts and accessible forms. Coding — JavaScript, C — Logic, algorithms and coding exercises. Browser apps — Chrome, JavaScript, localStorage — MEK Space widgets and saved preferences. Website data — Supabase — Product catalogue management for Ruhee Pharma. Publishing — Git, GitHub, GitHub Pages — Version control and live demos">
 </picture>
 
 ## Featured projects
