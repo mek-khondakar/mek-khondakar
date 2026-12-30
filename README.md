@@ -51,6 +51,8 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 ## GitHub activity
 
+<img width="100%" src="profile/portrait.gif" alt="MD Emran Khondakar · animated ASCII portrait and daily GitHub activity">
+
 <picture>
   <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity-mobile.svg?v=full8">
   <img width="100%" alt="Public repos, stars, contributions, best streak, languages and weekly activity" src="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity.svg?v=full8">
