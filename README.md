@@ -55,7 +55,9 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 ## GitHub activity
 
+<!-- ASCII Portrait Animation | Temporarily disabled. Remove the surrounding comment markers to show it again.
 <img width="100%" src="profile/portrait.gif" alt="MD Emran Khondakar · animated ASCII portrait and daily GitHub activity">
+-->
 
 <picture>
   <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/refs/heads/main/profile/activity-mobile.svg?v=full8">
@@ -66,7 +68,7 @@ I build tools for tasks I know from student life, from calculating a semester GP
 
 
 
-![Profile views](https://komarev.com/ghpvc/?username=mek-khondakar&color=15676b&style=flat-square&label=Profile+views) 
+<p align="center"><a href="https://github.com/mek-khondakar"><img src="profile/views-eye.svg" height="36" alt=""><img src="https://komarev.com/ghpvc/?username=mek-khondakar&color=15676b&style=flat-square&label=Profile+views" height="36" alt="Profile views"><img src="profile/views-glow.svg" height="36" alt=""></a></p>
 
 ## Let's connect
 
