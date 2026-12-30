@@ -44,6 +44,10 @@ cards.push(
  ['Forks',r.nodes.reduce((n,a)=>n+a.forkCount,0),'M6 7a2.5 2.5 0 1 0-.1 0M18 7a2.5 2.5 0 1 0-.1 0M6 7v3q0 2 6 2t6-2V7M12 12v5m0 0a2.5 2.5 0 1 0 .1 0'],
  ['Active days',days.filter(d=>d.contributionCount).length,'M3 5h18v16H3zM3 10h18M8 2v5m8-5v5M8 15l3 3 5-5'],
  ['Top weekday',c.totalContributions?peak:'—','M3 21V11h4v10zM10 21V3h4v18zM17 21V8h4v13z'])
+writeFileSync('portrait-data.json', JSON.stringify({
+ calendar:c.weeks,days,weeks,stats:[...cards.slice(0,3).map(card=>card.slice(0,2)),
+ ['Active days',cards[6][1]],['Current streak',run],['Best streak',best]]
+}))
 const stamp=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date()).replace(',',' · ').toUpperCase()
 for(const mobile of [false,true]){
  const W=mobile?450:900, cols=mobile?1:2, L=mobile?20:28
