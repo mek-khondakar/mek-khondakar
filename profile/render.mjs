@@ -159,3 +159,28 @@ const updated=readme.replace(/## Featured projects\n[\s\S]*?(?=\n## )/,section=>
  }).join('\n')
 })
 if(updated!==readme)writeFileSync('README.md',updated)
+
+function renderProjectRows(markdown, read, write) {
+ const escape=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;')
+ const wrap=(s,n)=>s.split(' ').reduce((a,w)=>{
+  if(a.at(-1).length+w.length+1>n)a.push(w)
+  else a[a.length-1]=(a.at(-1)+' '+w).trim()
+  return a
+ },[''])
+ for(const line of markdown.split('\n').filter(l=>/^\| \d+ \|/.test(l)&&l.includes(' "Code"'))){
+  const [num,,project,features,start,end]=line.split(' | ')
+  const i=Number(num.slice(2))-1
+  const color=['#006e69','#924510','#185aa0','#156840','#654499'][i%5]
+  const name=project.split('**')[1].replace(' — ',' ')
+  const lines=wrap(name,18), desc=wrap(features.split('<br>')[0],34)
+  const stack=read(features.match(/src="(profile\/stack-[a-z]+.svg)"/)[1],'utf8')
+  const label=(x,y,t,f,size=15,b=400)=>`<text x="${x}" y="${y}" fill="${f}" font-weight="${b}" font-size="${size}">${escape(t)}</text>`
+  const icon=stack.replace('<svg ','<svg x="199" y="52" ')
+  const date=(x,d)=>label(x,37,d.slice(0,6),'#203951',16,700)+label(x,58,d.slice(7),'#42627a',15)
+  write('profile/project-table/row-'+(i+1)+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" width="780" height="84" viewBox="0 0 780 84"><rect width="780" height="84" fill="${i%2?'#edf5fd':'#f8fcff'}"/><path d="M0 0v84M180 0v84M550 0v84M665 0v84" stroke="#c9dded"/>
+  ${lines.map((t,j)=>label(14,47-(lines.length-1)*10+21*j,t,color,16,700)).join('')}
+  ${desc.map((t,j)=>label(199,23+j*20,t,'#324d63',16)).join('')}
+  ${icon}${date(578,start)}${date(693,end)}</svg>`)
+ }
+}
+renderProjectRows(updated,readFileSync,writeFileSync)
