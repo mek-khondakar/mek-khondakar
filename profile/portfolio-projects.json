@@ -1,17 +1,5 @@
 [
   {
-    "id": "1519822660",
-    "name": "ai-nexus",
-    "description": "AI Nexus — responsive AI discovery dashboard with categorized tools, instant search, comparison and saved favorites.",
-    "languages": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "live": "https://mek-khondakar.github.io/ai-nexus/",
-    "fork": false
-  },
-  {
     "id": "1519283416",
     "name": "mek-orbit",
     "description": "MEK Orbit — interactive Aurora desktop demo with animated wallpapers, movable widgets and a separate Windows 11 WPF prototype.",
@@ -21,6 +9,16 @@
       "CSS"
     ],
     "live": "https://mek-khondakar.github.io/mek-orbit/",
+    "fork": false
+  },
+  {
+    "id": "1519822660",
+    "name": "ai-nexus",
+    "description": "",
+    "languages": [
+      "HTML"
+    ],
+    "live": "https://mek-khondakar.github.io/ai-nexus/",
     "fork": false
   }
 ]
