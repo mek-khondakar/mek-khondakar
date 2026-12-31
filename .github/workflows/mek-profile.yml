@@ -3,14 +3,20 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '27 2,8,14,20 * * *'
+    - cron: '6,21,36,51 * * * *'
   push:
     paths: ['.github/workflows/mek-profile.yml', 'profile/render.mjs', 'profile/projects.mjs', 'profile/projects.test.mjs', 'profile/project-order.json', 'profile/portrait.py', 'profile/portrait-map.txt']
 permissions:
   contents: write
+concurrency:
+  group: public-profile-refresh
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PROJECTS_ONLY: ${{ github.event.schedule == '6,21,36,51 * * * *' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - run: node profile/projects.test.mjs
@@ -18,9 +24,11 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
       - uses: actions/setup-python@v5
+        if: env.PROJECTS_ONLY != '1'
         with:
           python-version: '3.12'
-      - run: |
+      - if: env.PROJECTS_ONLY != '1'
+        run: |
           sudo apt-get install -y fonts-dejavu-core
           python -m pip install Pillow==11.3.0
           python profile/portrait.py

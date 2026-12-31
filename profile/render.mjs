@@ -25,6 +25,22 @@ do {
  after=page.pageInfo.hasNextPage?page.pageInfo.endCursor:null
 }while(after)
 if(all.length!==expected||new Set(all.map(x=>x.databaseId)).size!==expected||all.some(x=>!x.databaseId)||c.weeks.length<52)throw Error('Incomplete data')
+// Frequent discovery runs skip image generation and the activity refresh.
+if(process.env.PROJECTS_ONLY==='1'){
+ const known=JSON.parse(readFileSync('profile/project-order.json','utf8'))
+ const ids=new Set([...known.original,...known.excluded,...known.added])
+ const visible=new Set(all.map(repo=>String(repo.databaseId)))
+ const feed=JSON.parse(readFileSync('profile/portfolio-projects.json','utf8'))
+ if(all.some(repo=>!ids.has(String(repo.databaseId))) ||
+    feed.some(repo=>!visible.has(String(repo.id))) ||
+    known.added.some(id=>visible.has(id)&&!feed.some(repo=>String(repo.id)===id))){
+  const source=readFileSync('README.md','utf8')
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric'})
+  const next=await syncProjects(source,all,iso=>format.format(new Date(iso)))
+  if(next!==source)writeFileSync('README.md',next)
+ }else console.log('Public project list unchanged')
+ process.exit(0)
+}
 const r={nodes:all.filter(x=>!x.isFork)}
 const sizes=new Map()
 for(const repo of r.nodes)for(const {size,node} of repo.languages.edges)

@@ -33,3 +33,10 @@ const item=portfolioEntry(fresh,{url:'https://example.org/'})
 check(item.id==='222'&&item.name===fresh.name&&item.languages[0]==='JavaScript'&&item.live==='https://example.org/')
 check(portfolioEntry(fresh,{url:'javascript:alert(1)'}).live==='')
 check(portfolioEntry({...fresh,description:null,languages:{edges:[]}},{url:''}).languages.length===0)
+
+const orbit=fixture(1519283416,'mek-orbit')
+const order={original:[],excluded:[],added:['1519283416']}
+const nextRepo=fixture(999999,'next-project')
+check(plan(order,[nextRepo,orbit]).map(x=>x.name).join(',')==='mek-orbit,next-project')
+check(plan(order,[orbit,nextRepo]).length===2)
+check(render(orbit,12,'https://mek-khondakar.github.io/mek-orbit/').text.includes('MEK Orbit'))

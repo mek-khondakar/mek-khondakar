@@ -59,9 +59,10 @@ function draw(repo,n,meta,dateBD,write){
   if(cut<k/2)cut=k
   return [a.slice(0,cut).join(''),short(a.slice(cut).join('').trim(),k)]
  }
- const title=repo.name.replace(/[-_]+/g,' ').trim()||repo.name
- const desc=clean(repo.description)||(repo.isFork?'Public fork':'Public repository')
- const langs=repo.languages.edges.map(e=>clean(e.node.name)).slice(0,3)
+ const orbit=String(repo.databaseId)==="1519283416"
+ const title=orbit?"MEK Orbit":repo.name.replace(/[-_]+/g,' ').trim()||repo.name
+ const desc=orbit?"Animated wallpapers, widgets & Windows desktop controls":clean(repo.description)||(repo.isFork?'Public fork':'Public repository')
+ const langs=orbit?["JavaScript","CSS","C#"]:repo.languages.edges.map(e=>clean(e.node.name)).slice(0,3)
  const start=dateBD(repo.createdAt),end=repo.defaultBranchRef?.target?.committedDate?dateBD(repo.defaultBranchRef.target.committedDate):'—'
  const bg=n%2?'#f8fcff':'#edf5fd',color=['#006e69','#924510','#185aa0','#156840','#654499'][(n-1)%5]
  const svg=(w,body)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="84" viewBox="0 0 ${w} 84" font-family="Arial,sans-serif"><rect width="${w}" height="84" fill="${bg}"/>${body}</svg>`
@@ -110,7 +111,11 @@ async function syncProjects(markdown,all,dateBD){
  const rows=[], portfolio=[]
  for(const repo of list){
   if(!/^[a-zA-Z0-9._-]+$/.test(repo.name))throw Error('Unsupported repository name')
-  const meta=await assets(repo)
+  const isOrbit=String(repo.databaseId)==='1519283416'
+  const meta=isOrbit ? {
+   url:'https://mek-khondakar.github.io/mek-orbit/',
+   image:'data:image/png;base64,'+readFileSync('profile/orbit.png').toString('base64')
+  } : await assets(repo)
   portfolio.push(portfolioEntry(repo,meta))
   rows.push(draw(repo,12+rows.length,meta,dateBD,writeFileSync))
  }
