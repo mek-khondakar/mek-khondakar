@@ -60,8 +60,9 @@ function draw(repo,n,meta,dateBD,write){
   return [a.slice(0,cut).join(''),short(a.slice(cut).join('').trim(),k)]
  }
  const orbit=String(repo.databaseId)==="1519283416"
- const title=orbit?"MEK Orbit":repo.name.replace(/[-_]+/g,' ').trim()||repo.name
- const desc=orbit?"Animated wallpapers, widgets & Windows desktop controls":clean(repo.description)||(repo.isFork?'Public fork':'Public repository')
+ const nexus=String(repo.databaseId)==="1519822660"
+ const title=nexus?"AI Nexus":orbit?"MEK Orbit":repo.name.replace(/[-_]+/g,' ').trim()||repo.name
+ const desc=nexus?"Search, compare and save AI tools by category":orbit?"Animated wallpapers, widgets & Windows desktop controls":clean(repo.description)||(repo.isFork?'Public fork':'Public repository')
  const langs=orbit?["JavaScript","CSS","C#"]:repo.languages.edges.map(e=>clean(e.node.name)).slice(0,3)
  const start=dateBD(repo.createdAt),end=repo.defaultBranchRef?.target?.committedDate?dateBD(repo.defaultBranchRef.target.committedDate):'—'
  const bg=n%2?'#f8fcff':'#edf5fd',color=['#006e69','#924510','#185aa0','#156840','#654499'][(n-1)%5]
@@ -131,7 +132,7 @@ export function portfolioEntry(repo,meta){
  return {
   id:String(repo.databaseId),
   name:repo.name,
-  description:(repo.description||'').trim(),
+  description:(repo.description||'').trim() || (String(repo.databaseId)==='1519822660'?'Search, compare and save AI tools by category':''),
   languages:repo.languages.edges.slice(0,3).map(edge=>edge.node.name),
   live:home(meta.url),
   fork:repo.isFork
